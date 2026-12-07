@@ -34,4 +34,4 @@ The app reads the gravity sensor when the device has one, and the accelerometer 
 
 There are no ads and no account. The app does not request the internet permission and does not use the network.
 
-Open Level is open source under the MIT License. Source code: https://github.com/clint-maples/open-level
+Open Level is open source under the MIT License. Source code: https://github.com/islf-apps/open-level
