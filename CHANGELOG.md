@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Version code 5. Adds an About button on the main screen that opens an About the ISLF card with links to islf.foundation and the donation page.
+- Same level behavior and application id (`foundation.islf.openlevel`) as 0.3.1.
+
 ## 0.3.1
 
 - Version code 4. Targets and compiles against API 36 so the Play production upload meets the current target API requirement.
