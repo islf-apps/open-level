@@ -109,6 +109,7 @@ fun LevelScreen(
     onHaptics: (Boolean) -> Unit,
 ) {
     var confirmReset by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     Scaffold(
         containerColor = Ink,
@@ -133,6 +134,7 @@ fun LevelScreen(
                 onToggleHold = onToggleHold,
                 onUsePercent = onUsePercent,
                 onHaptics = onHaptics,
+                onAbout = { showAbout = true },
             )
         }
     }
@@ -155,6 +157,9 @@ fun LevelScreen(
                 }
             },
         )
+    }
+    if (showAbout) {
+        AboutIslfDialog(onDismiss = { showAbout = false })
     }
 }
 
@@ -499,6 +504,7 @@ private fun Controls(
     onToggleHold: () -> Unit,
     onUsePercent: (Boolean) -> Unit,
     onHaptics: (Boolean) -> Unit,
+    onAbout: () -> Unit,
 ) {
     val canCalibrate = state.sensorAvailable && state.hasSample &&
         (state.mode == LevelMode.SURFACE || state.edgePoseValid)
@@ -524,6 +530,7 @@ private fun Controls(
             }
         }
         Row(
+            Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -534,6 +541,10 @@ private fun Controls(
                 Text(stringResource(R.string.haptics), color = Mist, fontSize = 14.sp)
                 Spacer(Modifier.width(6.dp))
                 Switch(checked = state.hapticsEnabled, onCheckedChange = onHaptics)
+            }
+            Spacer(Modifier.weight(1f))
+            OutlinedButton(onClick = onAbout) {
+                Text(stringResource(R.string.about))
             }
         }
     }

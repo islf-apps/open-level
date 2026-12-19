@@ -5,6 +5,7 @@
     <string name="mode_edge">Edge</string>
     <string name="calibrate">Calibrate</string>
     <string name="reset">Reset</string>
+    <string name="about">About</string>
     <string name="hold">Hold</string>
     <string name="holding">Holding</string>
     <string name="show_degrees">Degrees</string>

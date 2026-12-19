@@ -19,8 +19,8 @@ class ProjectContractTest {
     fun releaseBuildIsPinnedAndDoesNotFallBackToTheDebugKey() {
         val gradle = find("build.gradle.kts", "app/build.gradle.kts").readText()
         assertTrue(gradle.contains("applicationId = \"foundation.islf.openlevel\""))
-        assertTrue(gradle.contains("versionName = \"0.3.1\""))
-        assertTrue(gradle.contains("versionCode = 4"))
+        assertTrue(gradle.contains("versionName = \"0.3.2\""))
+        assertTrue(gradle.contains("versionCode = 5"))
         assertTrue(gradle.contains("minSdk = 26"))
         assertTrue(gradle.contains("compileSdk = 36"))
         assertTrue(gradle.contains("targetSdk = 36"))
